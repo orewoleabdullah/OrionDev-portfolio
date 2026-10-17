@@ -1,0 +1,622 @@
+/* OrionDev — Portfolio Stylesheet
+   Modern, responsive design built alongside Bootstrap 5.
+   Features tailored typography, micro-interactions, and refined accents. */
+
+:root {
+    --primary-color: #2f6bff;
+    --primary-hover: #1a4fd6;
+    --primary-subtle: #eaf1ff;
+    --dark-bg: #14192a;
+    --surface-bg: #ffffff;
+    --body-bg: #f6f8fc;
+    --text-primary: #14192a;
+    --text-muted: #55607a;
+    --border-color: #d9e0ee;
+    --border-hover: #b4c6ee;
+    --shadow-sm: 0 2px 8px rgba(20, 25, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(20, 25, 42, 0.08);
+    --transition-base: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--body-bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background-color: rgba(47, 107, 255, 0.2);
+    color: #14192a;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition-base);
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* ---------- Top Navigation ---------- */
+
+.top-navigation {
+    background-color: var(--dark-bg);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    padding: 0.85rem 0;
+}
+
+.site-name {
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.site-name span {
+    color: #7aa2ff;
+}
+
+.site-name:hover {
+    color: #ffffff;
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 500;
+    padding: 0.5rem 0.9rem;
+    transition: var(--transition-base);
+    border-radius: 6px;
+    margin: 0 2px;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-nav .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(47, 107, 255, 0.25);
+    border-bottom: 2px solid #7aa2ff;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background-color: var(--dark-bg);
+        padding: 1rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin-top: 0.75rem;
+    }
+    .navbar-nav .nav-link {
+        padding: 0.6rem 1rem;
+        margin: 2px 0;
+    }
+}
+
+/* ---------- Welcome Banner (Hero) ---------- */
+
+.welcome-banner {
+    padding: 70px 0 50px;
+    background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.small-label {
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-color);
+    background-color: var(--primary-subtle);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.welcome-banner h1 {
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    letter-spacing: -0.8px;
+    line-height: 1.25;
+    margin-bottom: 18px;
+    color: var(--dark-bg);
+}
+
+.intro-text {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 720px;
+}
+
+.hello-block {
+    margin-top: 24px;
+    padding-top: 10px;
+}
+
+.hello-message {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-top: 12px;
+    min-height: 1.6rem;
+    transition: var(--transition-base);
+}
+
+/* ---------- Main Content Spacing ---------- */
+
+.main-content {
+    padding-top: 48px;
+    padding-bottom: 40px;
+}
+
+.top-spaced {
+    margin-top: 48px;
+}
+
+.block-heading {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.4px;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+/* ---------- Modern Info Cards ---------- */
+
+.info-card {
+    background-color: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-base);
+    overflow: hidden;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-hover);
+}
+
+.info-card .card-body {
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-icon {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    display: inline-block;
+    line-height: 1;
+}
+
+.info-card-heading {
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 1.15rem;
+    letter-spacing: -0.2px;
+}
+
+.info-card-text {
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    flex-grow: 1;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.info-card-link {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: auto;
+}
+
+.info-card-link:hover {
+    gap: 8px;
+    color: var(--primary-hover);
+}
+
+/* ---------- Detail Lists & Skill Tags ---------- */
+
+.detail-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.detail-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.98rem;
+}
+
+.detail-list li:last-child {
+    border-bottom: none;
+}
+
+.detail-list li strong {
+    color: var(--text-primary);
+}
+
+/* Skills Grid & Chips */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.skill-tag {
+    background-color: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition-base);
+    display: inline-flex;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.skill-tag:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(47, 107, 255, 0.12);
+}
+
+/* ---------- Project Status Badges & Tags ---------- */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-top: 8px;
+    width: fit-content;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-in-progress {
+    background-color: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.status-in-progress .status-dot {
+    background-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.status-concept {
+    background-color: #f5f3ff;
+    color: #6d28d9;
+    border: 1px solid #ddd6fe;
+}
+
+.status-concept .status-dot {
+    background-color: #8b5cf6;
+}
+
+.status-collab {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.status-collab .status-dot {
+    background-color: #3b82f6;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    margin-bottom: 8px;
+}
+
+.project-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: #eef2fa;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* Legacy class fallback */
+.project-state {
+    font-size: 13px;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    margin: 10px 0 0;
+}
+
+/* ---------- Note Box / Quote Box ---------- */
+
+.note-box {
+    background-color: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: opacity 0.2s ease;
+}
+
+.note-heading {
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 1.15rem;
+    color: var(--text-primary);
+}
+
+.note-body {
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.65;
+}
+
+.note-author {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-style: italic;
+    margin: 8px 0 0;
+}
+
+blockquote {
+    margin: 0;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.quote-updating {
+    opacity: 0.4;
+}
+
+#randomQuote {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    font-style: italic;
+    margin-bottom: 6px;
+    line-height: 1.6;
+}
+
+/* ---------- Form Extras & Feedback Messages ---------- */
+
+.field-label {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.text-field {
+    background-color: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 10px 14px;
+    transition: var(--transition-base);
+}
+
+.text-field:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.15);
+}
+
+.char-counter {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: right;
+    margin-top: 4px;
+}
+
+.form-message {
+    margin-top: 20px;
+    min-height: 1.5rem;
+}
+
+.form-message-success {
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    padding: 14px 18px;
+    border-radius: 10px;
+}
+
+.form-message-error {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 14px 18px;
+    border-radius: 10px;
+}
+
+.form-message .message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.95rem;
+}
+
+.small-note {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 10px 20px;
+    transition: var(--transition-base);
+}
+
+.action-button-main {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(47, 107, 255, 0.25);
+}
+
+.action-button-main:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(47, 107, 255, 0.35);
+}
+
+.action-button-outline {
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.action-button-outline:hover {
+    background-color: #eef2fb;
+    border-color: var(--border-hover);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.action-button-plain {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: none;
+    padding: 6px 0;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.action-button-plain:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+.action-button-small {
+    padding: 7px 16px;
+    font-size: 14px;
+}
+
+/* ---------- Micro Animations ---------- */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 0.3s ease-out forwards;
+}
+
+/* ---------- Footer ---------- */
+
+.page-footer {
+    background-color: var(--surface-bg);
+    border-top: 1px solid var(--border-color);
+    padding: 40px 0 20px;
+    margin-top: 60px;
+}
+
+.footer-site-name {
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.footer-site-name span {
+    color: var(--primary-color);
+}
+
+.footer-heading {
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.footer-menu {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.footer-menu li {
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.footer-menu a {
+    color: var(--text-muted);
+}
+
+.footer-menu a:hover {
+    color: var(--primary-color);
+    padding-left: 2px;
+}
+
+.footer-note {
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #edf1f7;
+    margin-bottom: 0;
+}

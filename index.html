@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="OrionDev — Abdullah's digital portfolio showcasing software development projects, skills, and learning journey.">
+        <title>OrionDev — Abdullah's Digital Space</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314192a'/><circle cx='16' cy='16' r='6' fill='%232f6bff'/><circle cx='23' cy='9' r='3' fill='%237aa2ff'/><circle cx='9' cy='23' r='2' fill='%237aa2ff'/></svg>">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link href="styles.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark top-navigation">
+            <div class="container">
+                <a class="navbar-brand site-name" href="index.html">Orion<span>Dev</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainMenu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="hobby.html">Interests</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <header class="welcome-banner">
+            <div class="container">
+                <p class="small-label">OrionDev</p>
+                <h1>Hi, I'm Abdullah. I build, learn, and create.</h1>
+                <p class="intro-text">
+                    I'm a Computer Science student at Obafemi Awolowo University, exploring
+                    software development, product design, and artificial intelligence. This
+                    is my space to document my journey, showcase projects, and share what
+                    I'm learning along the way.
+                </p>
+                <a href="hobby.html" class="btn btn-primary action-button-main">Explore my work</a>
+                <a href="about.html" class="btn action-button-outline">Get to know me</a>
+
+                <div class="hello-block">
+                    <button id="helloButton" class="btn action-button-plain" type="button">Say hello 👋</button>
+                    <p id="helloMessage" class="hello-message" aria-live="polite"></p>
+                </div>
+            </div>
+        </header>
+
+        <main class="container main-content">
+            <h2 class="block-heading">What you'll find here</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card info-card h-100">
+                        <div class="card-body">
+                            <span class="card-icon" aria-hidden="true">👨‍💻</span>
+                            <h3 class="card-title info-card-heading">About me</h3>
+                            <p class="card-text info-card-text">My background, interests, goals, and journey into technology.</p>
+                            <a href="about.html" class="info-card-link">Read more →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card info-card h-100">
+                        <div class="card-body">
+                            <span class="card-icon" aria-hidden="true">🚀</span>
+                            <h3 class="card-title info-card-heading">My projects</h3>
+                            <p class="card-text info-card-text">A collection of projects I'm building as I develop my technical skills.</p>
+                            <a href="hobby.html" class="info-card-link">See projects →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card info-card h-100">
+                        <div class="card-body">
+                            <span class="card-icon" aria-hidden="true">🧭</span>
+                            <h3 class="card-title info-card-heading">My learning journey</h3>
+                            <p class="card-text info-card-text">Experiences learning programming, design, and how technology solves real problems.</p>
+                            <a href="about.html" class="info-card-link">Follow along →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 top-spaced">
+                <div class="col-lg-6">
+                    <h2 class="block-heading">Featured projects</h2>
+                    <p class="intro-text">A few things I'm actively working on — still in progress, and that's part of the point.</p>
+                    <ul class="detail-list">
+                        <li><strong>Konect</strong> — an event networking web application.</li>
+                        <li><strong>Kopo</strong> — a student finance landing page.</li>
+                        <li><strong>Ile</strong> — a housing platform concept.</li>
+                        <li><strong>Money Wise</strong> — a collaborative student financial-literacy magazine project.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="block-heading">Currently learning</h2>
+                    <ul class="detail-list">
+                        <li><strong>Next.js and modern web</strong> — building full pages and reusable components.</li>
+                        <li><strong>UI/UX and Figma</strong> — designing clean, usable interfaces.</li>
+                        <li><strong>AI and machine learning</strong> — understanding how intelligent systems work.</li>
+                        <li><strong>Databases and SQL</strong> — modeling and querying data well.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="note-box top-spaced" aria-live="polite">
+                <p id="randomQuote">Click below for a random tech quote.</p>
+                <p id="quoteAuthor" class="note-author"></p>
+                <button id="quoteButton" class="btn action-button-outline action-button-small mt-2" type="button">New quote</button>
+            </div>
+        </main>
+
+        <footer class="page-footer">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <p class="footer-site-name">Orion<span>Dev</span></p>
+                        <p>Abdullah Orewole — building, learning, and creating.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="footer-heading">Navigate</h3>
+                        <ul class="footer-menu">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="hobby.html">Interests</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="footer-heading">Elsewhere</h3>
+                        <ul class="footer-menu">
+                            <li><a href="https://github.com/orewoleabdullah" target="_blank" rel="noopener">GitHub</a></li>
+                            <li><a href="https://www.linkedin.com/in/abdullahorewole/" target="_blank" rel="noopener">LinkedIn</a></li>
+                            <li>X (coming soon)</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="footer-note">© <span class="dynamic-year">2026</span> OrionDev. Built with HTML, CSS, Bootstrap, and JavaScript.</p>
+            </div>
+        </footer>
+    </body>
+</html>

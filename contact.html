@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Contact Abdullah Orewole (OrionDev) — Get in touch for collaboration, software projects, or questions.">
+        <title>Contact — OrionDev</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314192a'/><circle cx='16' cy='16' r='6' fill='%232f6bff'/><circle cx='23' cy='9' r='3' fill='%237aa2ff'/><circle cx='9' cy='23' r='2' fill='%237aa2ff'/></svg>">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link href="styles.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark top-navigation">
+            <div class="container">
+                <a class="navbar-brand site-name" href="index.html">Orion<span>Dev</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainMenu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="hobby.html">Interests</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container main-content">
+            <p class="small-label">Contact</p>
+            <h1>Get in touch</h1>
+            <p class="intro-text">
+                Have a question, an idea, or just want to say hello? Drop a message below.
+            </p>
+
+            <div class="row g-5 top-spaced">
+                <div class="col-lg-7">
+                    <form id="contactForm" class="row g-3" novalidate>
+                        <div class="col-md-6">
+                            <label for="name" class="form-label field-label">Name</label>
+                            <input type="text" class="form-control text-field" id="name" name="name" placeholder="e.g. Abdullah Orewole" autocomplete="name" required minlength="2">
+                            <div class="invalid-feedback">Please enter your name (at least 2 characters).</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label field-label">Email address</label>
+                            <input type="email" class="form-control text-field" id="email" name="email" placeholder="e.g. abdullah@example.com" autocomplete="email" required>
+                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                        </div>
+                        <div class="col-12">
+                            <label for="message" class="form-label field-label">Message</label>
+                            <textarea class="form-control text-field" id="message" name="message" rows="5" placeholder="Write your message here..." required minlength="10"></textarea>
+                            <div class="invalid-feedback">Please write a message (at least 10 characters).</div>
+                            <div id="charCounter" class="char-counter">0 / 10 minimum characters</div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary action-button-main">Send message</button>
+                        </div>
+                    </form>
+                    <div id="formMessage" class="form-message" aria-live="polite"></div>
+                    <p class="small-note">
+                        Note: this is a demo form. It doesn't send messages anywhere yet — a backend
+                        or email service would be needed for that.
+                    </p>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="note-box">
+                        <h2 class="note-heading">Find me online</h2>
+                        <ul class="detail-list">
+                            <li><strong>GitHub:</strong> <a href="https://github.com/orewoleabdullah" target="_blank" rel="noopener">github.com/orewoleabdullah</a></li>
+                            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/abdullahorewole/" target="_blank" rel="noopener">linkedin.com/in/abdullahorewole</a></li>
+                            <li><strong>X:</strong> coming soon</li>
+                        </ul>
+                        <p class="note-body">
+                            I'm still early in my journey. If you'd like to collaborate on a
+                            student project or just chat about tech, LinkedIn or GitHub is the best place to
+                            reach me right now.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="page-footer">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <p class="footer-site-name">Orion<span>Dev</span></p>
+                        <p>Abdullah Orewole — building, learning, and creating.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="footer-heading">Navigate</h3>
+                        <ul class="footer-menu">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="hobby.html">Interests</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="footer-heading">Elsewhere</h3>
+                        <ul class="footer-menu">
+                            <li><a href="https://github.com/orewoleabdullah" target="_blank" rel="noopener">GitHub</a></li>
+                            <li><a href="https://www.linkedin.com/in/abdullahorewole/" target="_blank" rel="noopener">LinkedIn</a></li>
+                            <li>X (coming soon)</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="footer-note">© <span class="dynamic-year">2026</span> OrionDev. Built with HTML, CSS, Bootstrap, and JavaScript.</p>
+            </div>
+        </footer>
+    </body>
+</html>
