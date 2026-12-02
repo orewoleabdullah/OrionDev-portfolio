@@ -5,6 +5,7 @@
 :root {
     --primary-color: #2f6bff;
     --primary-hover: #1a4fd6;
+    --primary-active: #1540b3;
     --primary-subtle: #eaf1ff;
     --dark-bg: #14192a;
     --surface-bg: #ffffff;
@@ -15,7 +16,7 @@
     --border-hover: #b4c6ee;
     --shadow-sm: 0 2px 8px rgba(20, 25, 42, 0.04);
     --shadow-md: 0 8px 24px rgba(20, 25, 42, 0.08);
-    --transition-base: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-timing: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
@@ -27,6 +28,9 @@ body {
     background-color: var(--body-bg);
     color: var(--text-primary);
     line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -43,19 +47,32 @@ body {
 a {
     color: var(--primary-color);
     text-decoration: none;
-    transition: var(--transition-base);
+    transition: color var(--transition-timing), transform var(--transition-timing), gap var(--transition-timing);
 }
 
 a:hover {
     color: var(--primary-hover);
 }
 
+h1 {
+    font-weight: 700;
+    font-size: clamp(1.85rem, 3.8vw, 2.5rem);
+    letter-spacing: -0.8px;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    color: var(--dark-bg);
+}
+
 /* ---------- Top Navigation ---------- */
 
 .top-navigation {
     background-color: var(--dark-bg);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
     padding: 0.85rem 0;
+}
+
+.top-navigation :focus-visible {
+    outline-color: #7aa2ff;
 }
 
 .site-name {
@@ -69,16 +86,18 @@ a:hover {
     color: #7aa2ff;
 }
 
-.site-name:hover {
+.site-name:hover,
+.site-name:focus-visible {
     color: #ffffff;
 }
 
 .navbar-nav .nav-link {
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.78);
     font-weight: 500;
     padding: 0.5rem 0.9rem;
-    transition: var(--transition-base);
+    transition: color var(--transition-timing), background-color var(--transition-timing), border-color var(--transition-timing);
     border-radius: 6px;
+    border-bottom: 2px solid transparent;
     margin: 0 2px;
 }
 
@@ -90,28 +109,57 @@ a:hover {
 .navbar-nav .nav-link.active {
     color: #ffffff;
     background-color: rgba(47, 107, 255, 0.25);
-    border-bottom: 2px solid #7aa2ff;
+    border-bottom-color: #7aa2ff;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 2px rgba(122, 162, 255, 0.5);
 }
 
 @media (max-width: 991.98px) {
     .navbar-collapse {
         background-color: var(--dark-bg);
-        padding: 1rem 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 0.75rem 0 0.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
         margin-top: 0.75rem;
     }
+
     .navbar-nav .nav-link {
         padding: 0.6rem 1rem;
         margin: 2px 0;
+        border-bottom: none;
+        border-left: 3px solid transparent;
+    }
+
+    .navbar-nav .nav-link.active {
+        border-bottom: none;
+        border-left-color: #7aa2ff;
     }
 }
 
-/* ---------- Welcome Banner (Hero) ---------- */
+/* ---------- Page Headers & Hero ---------- */
 
-.welcome-banner {
-    padding: 70px 0 50px;
+.welcome-banner,
+.page-header {
     background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
     border-bottom: 1px solid var(--border-color);
+}
+
+.welcome-banner {
+    padding: 64px 0 48px;
+}
+
+.page-header {
+    padding: 44px 0 36px;
+}
+
+.welcome-banner h1 {
+    font-size: clamp(2rem, 4.2vw, 2.75rem);
+    margin-bottom: 18px;
+}
+
+.page-header .intro-text {
+    margin-bottom: 0;
 }
 
 .small-label {
@@ -124,16 +172,7 @@ a:hover {
     background-color: var(--primary-subtle);
     padding: 4px 12px;
     border-radius: 20px;
-    margin-bottom: 15px;
-}
-
-.welcome-banner h1 {
-    font-weight: 700;
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    letter-spacing: -0.8px;
-    line-height: 1.25;
-    margin-bottom: 18px;
-    color: var(--dark-bg);
+    margin-bottom: 14px;
 }
 
 .intro-text {
@@ -144,17 +183,24 @@ a:hover {
     max-width: 720px;
 }
 
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
 .hello-block {
-    margin-top: 24px;
-    padding-top: 10px;
+    margin-top: 22px;
+    padding-top: 8px;
 }
 
 .hello-message {
     color: var(--primary-color);
     font-weight: 600;
-    margin-top: 12px;
+    margin-top: 10px;
+    margin-bottom: 0;
     min-height: 1.6rem;
-    transition: var(--transition-base);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -163,8 +209,9 @@ a:hover {
 /* ---------- Main Content Spacing ---------- */
 
 .main-content {
-    padding-top: 48px;
-    padding-bottom: 40px;
+    flex: 1 0 auto;
+    padding-top: 44px;
+    padding-bottom: 20px;
 }
 
 .top-spaced {
@@ -179,6 +226,11 @@ a:hover {
     color: var(--text-primary);
 }
 
+.block-heading + .intro-text {
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
+
 /* ---------- Modern Info Cards ---------- */
 
 .info-card {
@@ -187,7 +239,7 @@ a:hover {
     border-radius: 12px;
     color: var(--text-primary);
     box-shadow: var(--shadow-sm);
-    transition: var(--transition-base);
+    transition: transform var(--transition-timing), box-shadow var(--transition-timing), border-color var(--transition-timing);
     overflow: hidden;
 }
 
@@ -198,7 +250,7 @@ a:hover {
 }
 
 .info-card .card-body {
-    padding: 1.6rem;
+    padding: 1.5rem;
     display: flex;
     flex-direction: column;
 }
@@ -213,7 +265,7 @@ a:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: var(--transition-base);
+    transition: background-color var(--transition-timing), color var(--transition-timing);
 }
 
 .info-card:hover .card-icon {
@@ -241,7 +293,7 @@ a:hover {
 
 .info-card-heading {
     font-weight: 700;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     font-size: 1.15rem;
     letter-spacing: -0.2px;
 }
@@ -260,12 +312,13 @@ a:hover {
     font-size: 0.95rem;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    align-self: flex-start;
+    gap: 5px;
     margin-top: auto;
 }
 
 .info-card-link:hover {
-    gap: 8px;
+    gap: 9px;
     color: var(--primary-hover);
 }
 
@@ -297,18 +350,18 @@ a:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 15px;
+    margin-top: 16px;
 }
 
 .skill-tag {
     background-color: var(--surface-bg);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
-    padding: 8px 16px;
+    padding: 8px 14px;
     border-radius: 8px;
     font-size: 0.9rem;
     font-weight: 500;
-    transition: var(--transition-base);
+    transition: border-color var(--transition-timing), color var(--transition-timing), transform var(--transition-timing), box-shadow var(--transition-timing);
     display: inline-flex;
     align-items: center;
     box-shadow: var(--shadow-sm);
@@ -323,17 +376,23 @@ a:hover {
 
 /* ---------- Project Status Badges & Tags ---------- */
 
+.project-meta {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 .status-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     padding: 4px 10px;
     border-radius: 20px;
-    margin-top: 8px;
     width: fit-content;
 }
 
@@ -379,8 +438,6 @@ a:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: 10px;
-    margin-bottom: 8px;
 }
 
 .project-tag {
@@ -388,16 +445,8 @@ a:hover {
     font-weight: 600;
     color: var(--text-muted);
     background: #eef2fa;
-    padding: 2px 8px;
+    padding: 3px 8px;
     border-radius: 4px;
-}
-
-/* Legacy class fallback */
-.project-state {
-    font-size: 13px;
-    color: var(--primary-color);
-    text-transform: uppercase;
-    margin: 10px 0 0;
 }
 
 /* ---------- Note Box / Quote Box ---------- */
@@ -409,7 +458,6 @@ a:hover {
     border-radius: 12px;
     padding: 24px;
     box-shadow: var(--shadow-sm);
-    transition: opacity 0.2s ease;
 }
 
 .note-heading {
@@ -425,11 +473,19 @@ a:hover {
     line-height: 1.65;
 }
 
+.note-box .detail-list + .note-body {
+    margin-top: 16px;
+}
+
 .note-author {
     color: var(--text-muted);
     font-size: 14px;
     font-style: italic;
     margin: 8px 0 0;
+}
+
+.note-author:empty {
+    display: none;
 }
 
 blockquote {
@@ -440,15 +496,20 @@ blockquote {
     line-height: 1.6;
 }
 
+.quote-display {
+    transition: opacity 0.2s ease;
+    margin-bottom: 14px;
+}
+
 .quote-updating {
-    opacity: 0.4;
+    opacity: 0.35;
 }
 
 #randomQuote {
     font-size: 1.05rem;
     color: var(--text-primary);
     font-style: italic;
-    margin-bottom: 6px;
+    margin-bottom: 0;
     line-height: 1.6;
 }
 
@@ -467,7 +528,11 @@ blockquote {
     color: var(--text-primary);
     border-radius: 8px;
     padding: 10px 14px;
-    transition: var(--transition-base);
+    transition: border-color var(--transition-timing), box-shadow var(--transition-timing);
+}
+
+.text-field::placeholder {
+    color: #8892a8;
 }
 
 .text-field:focus {
@@ -483,8 +548,11 @@ blockquote {
 }
 
 .form-message {
+    margin-top: 0;
+}
+
+.form-message:not(:empty) {
     margin-top: 20px;
-    min-height: 1.5rem;
 }
 
 .form-message-success {
@@ -514,25 +582,38 @@ blockquote {
     color: var(--text-muted);
     font-size: 13px;
     margin-top: 14px;
+    margin-bottom: 0;
 }
 
 /* ---------- Buttons ---------- */
 
-.btn {
+.btn.action-button-main,
+.btn.action-button-outline,
+.btn.action-button-plain {
     border-radius: 8px;
     font-weight: 600;
     padding: 10px 20px;
-    transition: var(--transition-base);
+    transition: background-color var(--transition-timing), border-color var(--transition-timing), color var(--transition-timing), transform var(--transition-timing), box-shadow var(--transition-timing);
 }
 
-.action-button-main {
+.btn.action-button-main {
+    --bs-btn-bg: var(--primary-color);
+    --bs-btn-border-color: var(--primary-color);
+    --bs-btn-color: #ffffff;
+    --bs-btn-hover-bg: var(--primary-hover);
+    --bs-btn-hover-border-color: var(--primary-hover);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-active-bg: var(--primary-active);
+    --bs-btn-active-border-color: var(--primary-active);
+    --bs-btn-active-color: #ffffff;
     background-color: var(--primary-color);
     border-color: var(--primary-color);
     color: #ffffff;
     box-shadow: 0 4px 14px rgba(47, 107, 255, 0.25);
 }
 
-.action-button-main:hover {
+.btn.action-button-main:hover,
+.btn.action-button-main:focus-visible {
     background-color: var(--primary-hover);
     border-color: var(--primary-hover);
     color: #ffffff;
@@ -540,37 +621,77 @@ blockquote {
     box-shadow: 0 6px 18px rgba(47, 107, 255, 0.35);
 }
 
-.action-button-outline {
+.btn.action-button-main:active {
+    background-color: var(--primary-active);
+    border-color: var(--primary-active);
+    color: #ffffff;
+    transform: translateY(0);
+}
+
+.btn.action-button-outline {
+    --bs-btn-bg: var(--surface-bg);
+    --bs-btn-border-color: var(--border-color);
+    --bs-btn-color: var(--text-primary);
+    --bs-btn-hover-bg: #eef2fb;
+    --bs-btn-hover-border-color: var(--border-hover);
+    --bs-btn-hover-color: var(--primary-color);
+    --bs-btn-active-bg: #e2e9fa;
+    --bs-btn-active-border-color: var(--primary-color);
+    --bs-btn-active-color: var(--primary-hover);
     background-color: var(--surface-bg);
     color: var(--text-primary);
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow-sm);
 }
 
-.action-button-outline:hover {
+.btn.action-button-outline:hover,
+.btn.action-button-outline:focus-visible {
     background-color: #eef2fb;
     border-color: var(--border-hover);
     color: var(--primary-color);
     transform: translateY(-2px);
 }
 
-.action-button-plain {
+.btn.action-button-outline:active {
+    background-color: #e2e9fa;
+    border-color: var(--primary-color);
+    color: var(--primary-hover);
+    transform: translateY(0);
+}
+
+.btn.action-button-plain {
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: transparent;
+    --bs-btn-color: var(--primary-color);
+    --bs-btn-hover-bg: var(--primary-subtle);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-hover-color: var(--primary-hover);
+    --bs-btn-active-bg: #dce7ff;
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-active-color: var(--primary-active);
     background-color: transparent;
     color: var(--primary-color);
-    border: none;
-    padding: 6px 0;
-    font-weight: 600;
+    border: 1px solid transparent;
+    padding: 6px 12px;
+    margin-left: -12px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
 }
 
-.action-button-plain:hover {
+.btn.action-button-plain:hover,
+.btn.action-button-plain:focus-visible {
+    background-color: var(--primary-subtle);
     color: var(--primary-hover);
-    text-decoration: underline;
+    border-color: transparent;
 }
 
-.action-button-small {
+.btn.action-button-plain:active {
+    background-color: #dce7ff;
+    color: var(--primary-active);
+}
+
+.btn.action-button-small {
     padding: 7px 16px;
     font-size: 14px;
 }
@@ -592,12 +713,25 @@ blockquote {
     animation: fadeInUp 0.3s ease-out forwards;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
 /* ---------- Footer ---------- */
 
 .page-footer {
     background-color: var(--surface-bg);
     border-top: 1px solid var(--border-color);
-    padding: 40px 0 20px;
+    padding: 40px 0 24px;
     margin-top: 60px;
 }
 
@@ -611,6 +745,12 @@ blockquote {
 
 .footer-site-name span {
     color: var(--primary-color);
+}
+
+.footer-tagline {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0;
 }
 
 .footer-heading {
@@ -636,18 +776,19 @@ blockquote {
 
 .footer-menu a {
     color: var(--text-muted);
+    display: inline-block;
 }
 
 .footer-menu a:hover {
     color: var(--primary-color);
-    padding-left: 2px;
+    transform: translateX(3px);
 }
 
 .footer-note {
     color: var(--text-muted);
     font-size: 13px;
     text-align: center;
-    margin-top: 35px;
+    margin-top: 32px;
     padding-top: 20px;
     border-top: 1px solid #edf1f7;
     margin-bottom: 0;

@@ -9,7 +9,7 @@ A clean, modern, and accessible personal portfolio website built with HTML5, CSS
 - **Contact (`contact.html`)**: Working accessible contact form with live character counter, validation, and direct links.
 
 ## Built With
-- **Semantic HTML5** & **Vanilla CSS3** (Custom design system, dark mode aesthetic, glassmorphic cards)
+- **Semantic HTML5** & **Vanilla CSS3** (Custom design system, clean light theme with dark navigation, responsive cards, and inline SVG icons)
 - **JavaScript (ES6+)** (Interactive greetings, character counter, dynamic copyright, mobile nav auto-collapse)
 - **Bootstrap 5.3** (Responsive grid & utility structure)
 - **Google Fonts** (Inter font family)

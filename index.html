@@ -40,8 +40,10 @@
                     is my space to document my journey, showcase projects, and share what
                     I'm learning along the way.
                 </p>
-                <a href="hobby.html" class="btn btn-primary action-button-main">Explore my work</a>
-                <a href="about.html" class="btn action-button-outline">Get to know me</a>
+                <div class="hero-actions">
+                    <a href="hobby.html" class="btn btn-primary action-button-main">Explore my work</a>
+                    <a href="about.html" class="btn action-button-outline">Get to know me</a>
+                </div>
 
                 <div class="hello-block">
                     <button id="helloButton" class="btn action-button-plain" type="button">
@@ -107,6 +109,7 @@
                 </div>
                 <div class="col-lg-6">
                     <h2 class="block-heading">Currently learning</h2>
+                    <p class="intro-text">Core technologies and concepts I'm practising right now to build stronger foundations.</p>
                     <ul class="detail-list">
                         <li><strong>Next.js and modern web</strong> — building full pages and reusable components.</li>
                         <li><strong>UI/UX and Figma</strong> — designing clean, usable interfaces.</li>
@@ -117,9 +120,11 @@
             </div>
 
             <div class="note-box top-spaced" aria-live="polite">
-                <p id="randomQuote">Click below for a random tech quote.</p>
-                <p id="quoteAuthor" class="note-author"></p>
-                <button id="quoteButton" class="btn action-button-outline action-button-small mt-2" type="button">New quote</button>
+                <div class="quote-display">
+                    <p id="randomQuote">Click below for a random tech quote.</p>
+                    <p id="quoteAuthor" class="note-author"></p>
+                </div>
+                <button id="quoteButton" class="btn action-button-outline action-button-small" type="button">New quote</button>
             </div>
         </main>
 
@@ -128,7 +133,7 @@
                 <div class="row g-4">
                     <div class="col-md-4">
                         <p class="footer-site-name">Orion<span>Dev</span></p>
-                        <p>Abdullah Orewole — building, learning, and creating.</p>
+                        <p class="footer-tagline">Abdullah Orewole — building, learning, and creating.</p>
                     </div>
                     <div class="col-md-4">
                         <h3 class="footer-heading">Navigate</h3>
