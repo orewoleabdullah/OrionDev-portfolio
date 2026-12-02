@@ -193,17 +193,24 @@ h1 {
 .hello-block {
     margin-top: 22px;
     padding-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
 }
 
 .hello-message {
     color: var(--primary-color);
     font-weight: 600;
-    margin-top: 10px;
-    margin-bottom: 0;
-    min-height: 1.6rem;
-    display: flex;
+    margin: 0;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
+    line-height: 1.4;
+}
+
+.hello-message:empty {
+    display: none;
 }
 
 /* ---------- Main Content Spacing ---------- */
@@ -231,46 +238,100 @@ h1 {
     margin-bottom: 20px;
 }
 
+.section-header {
+    margin-bottom: 24px;
+}
+
+.section-header .block-heading {
+    margin-bottom: 6px;
+}
+
+.section-header .intro-text {
+    margin-bottom: 0;
+}
+
 /* ---------- Modern Info Cards ---------- */
 
 .info-card {
+    position: relative;
     background-color: var(--surface-bg);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: 14px;
     color: var(--text-primary);
     box-shadow: var(--shadow-sm);
     transition: transform var(--transition-timing), box-shadow var(--transition-timing), border-color var(--transition-timing);
     overflow: hidden;
 }
 
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), #7aa2ff);
+    opacity: 0;
+    transition: opacity var(--transition-timing);
+}
+
 .info-card:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 12px 28px rgba(47, 107, 255, 0.1);
     border-color: var(--border-hover);
 }
 
+.feature-card:hover::before {
+    opacity: 1;
+}
+
 .info-card .card-body {
-    padding: 1.5rem;
+    padding: 1.6rem;
     display: flex;
     flex-direction: column;
 }
 
+.card-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.card-top-row .card-icon {
+    margin-bottom: 0;
+}
+
+.card-index {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    background-color: #f1f5fc;
+    border: 1px solid var(--border-color);
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
 .card-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background-color: var(--primary-subtle);
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #eef4ff 0%, #e1ecff 100%);
+    border: 1px solid rgba(47, 107, 255, 0.14);
     color: var(--primary-color);
     margin-bottom: 16px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color var(--transition-timing), color var(--transition-timing);
+    transition: background var(--transition-timing), color var(--transition-timing), border-color var(--transition-timing), transform var(--transition-timing);
 }
 
 .info-card:hover .card-icon {
-    background-color: var(--primary-color);
+    background: var(--primary-color);
+    border-color: var(--primary-color);
     color: #ffffff;
+    transform: scale(1.04);
 }
 
 .ui-icon {
@@ -278,7 +339,12 @@ h1 {
     height: 18px;
     flex-shrink: 0;
     display: inline-block;
-    vertical-align: -0.15em;
+    vertical-align: middle;
+}
+
+.ui-icon-btn {
+    width: 16px;
+    height: 16px;
 }
 
 .card-icon .ui-icon {
@@ -287,8 +353,9 @@ h1 {
 }
 
 .ui-icon-sm {
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
+    transition: transform var(--transition-timing);
 }
 
 .info-card-heading {
@@ -300,26 +367,35 @@ h1 {
 
 .info-card-text {
     color: var(--text-muted);
-    margin-bottom: 14px;
+    margin-bottom: 18px;
     flex-grow: 1;
     font-size: 0.95rem;
     line-height: 1.6;
 }
 
+.card-footer-link {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #edf1f7;
+}
+
 .info-card-link {
     color: var(--primary-color);
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     display: inline-flex;
     align-items: center;
     align-self: flex-start;
-    gap: 5px;
-    margin-top: auto;
+    gap: 6px;
+    line-height: 1.2;
 }
 
 .info-card-link:hover {
-    gap: 9px;
     color: var(--primary-hover);
+}
+
+.info-card-link:hover .ui-icon-sm {
+    transform: translateX(3px);
 }
 
 /* ---------- Detail Lists & Skill Tags ---------- */
@@ -675,8 +751,12 @@ blockquote {
     padding: 6px 12px;
     margin-left: -12px;
     display: inline-flex;
+    flex-direction: row;
     align-items: center;
-    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    gap: 7px;
+    line-height: 1.3;
 }
 
 .btn.action-button-plain:hover,
