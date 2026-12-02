@@ -14,11 +14,18 @@ document.addEventListener('DOMContentLoaded', () => {
             return 'Good evening';
         };
 
+        const greetingIcons = {
+            wave: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>',
+            rocket: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
+            laptop: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>',
+            sparkles: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>'
+        };
+
         const greetings = [
-            () => `${getGreeting()}! Thanks for stopping by OrionDev. Welcome! 👋`,
-            () => "Glad you're here! Feel free to explore my projects and journey. 🚀",
-            () => "Hi there! I'm Abdullah — excited to connect and collaborate. 💻",
-            () => "Welcome to my digital space! Always building, always learning. ✨"
+            () => ({ text: `${getGreeting()}! Thanks for stopping by OrionDev. Welcome!`, icon: greetingIcons.wave }),
+            () => ({ text: "Glad you're here! Feel free to explore my projects and journey.", icon: greetingIcons.rocket }),
+            () => ({ text: "Hi there! I'm Abdullah — excited to connect and collaborate.", icon: greetingIcons.laptop }),
+            () => ({ text: "Welcome to my digital space! Always building, always learning.", icon: greetingIcons.sparkles })
         ];
 
         let greetingIndex = 0;
@@ -27,7 +34,12 @@ document.addEventListener('DOMContentLoaded', () => {
             helloMessage.classList.remove('fade-in');
             // Trigger reflow to restart animation
             void helloMessage.offsetWidth;
-            helloMessage.textContent = greetings[greetingIndex]();
+            const { text, icon } = greetings[greetingIndex]();
+            const textSpan = document.createElement('span');
+            textSpan.textContent = text;
+            helloMessage.replaceChildren();
+            helloMessage.insertAdjacentHTML('beforeend', icon);
+            helloMessage.appendChild(textSpan);
             helloMessage.classList.add('fade-in');
 
             greetingIndex = (greetingIndex + 1) % greetings.length;
